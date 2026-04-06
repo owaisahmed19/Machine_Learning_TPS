@@ -1,0 +1,7 @@
+# TP3 — Classification with the Breast Cancer Dataset
+
+Classification is a supervised learning task where the goal is to assign each input to one of a fixed set of categories. In this lab I worked on a binary problem: predicting whether a breast tumor is malignant or benign using 30 numeric features derived from cell nucleus measurements. The dataset has 569 samples and comes directly from scikit-learn, making it easy to reproduce without downloading anything extra.
+
+I compared three tree-based algorithms. A **Decision Tree** builds a binary tree of if-else rules on the features it is fast and interpretable but tends to overfit. A **Random Forest** trains many decision trees on random subsets of the data and features, then averages their votes this reduces variance and usually performs much better. **XGBoost** is a gradient boosting method that trains trees sequentially, with each tree correcting the errors of the previous one it is often the top performer on tabular data.
+
+After normalizing features with StandardScaler and using a stratified 80/20 split, all three models performed well on this dataset. Random Forest and XGBoost both reached accuracy above 96%, while the single Decision Tree was a few points lower. The feature importance plot showed that the "worst" measurements (worst perimeter, worst area, worst concave points) are the most discriminative, which makes medical sense — the worst-case cell nucleus metrics are better predictors of malignancy than mean values.

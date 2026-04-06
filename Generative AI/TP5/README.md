@@ -1,0 +1,7 @@
+# TP5 - Multimodality
+
+Multimodality means that an AI system can work with more than one type of data — text, images, audio, and so on. Modern APIs like OpenAI's make this accessible through a single client: the same `openai` library that you use for text chat also handles speech synthesis, speech recognition, image understanding, and image generation. This lab covered all four of those modalities and showed how they can be chained together into a single pipeline.
+
+The first half of the lab was about audio. I used the TTS (text-to-speech) endpoint to synthesize speech and compared three voices — alloy, nova, and verse — to hear how they differ in tone and character. I then wrote a `transcribe_mp3` function that uses Whisper (OpenAI's speech-to-text model) to convert an audio file back into text. For longer files, the function splits the audio into chunks with `pydub` before sending them to the API, which respects the file size limit.
+
+The second half focused on images. I wrote a base64 helper to encode local image files into data URLs, which is how the vision model receives them. The `describe_image` function sends an image to `gpt-4.1-mini` and returns a natural language description. I also used DALL-E 3 to generate images from text prompts. The final exercise tied everything together: generate an image, describe it with the vision model, and convert that description into speech — demonstrating a fully automated multimodal pipeline with three different AI systems working in sequence.

@@ -1,0 +1,7 @@
+# TP5 — Regression and Cross-Validation (California Housing)
+
+Regression is the supervised learning task of predicting a continuous number rather than a discrete class. Instead of accuracy, I measure performance with MAE (mean absolute error), RMSE (root mean squared error), and R² (how much variance the model explains). I used the California Housing dataset from scikit-learn, which has about 20,000 district-level records with features like median income, house age, and geographic coordinates the target is the median house value.
+
+Cross-validation replaces the simple train/test split with a more reliable procedure. I split the data into k equal folds, train on k-1 folds and evaluate on the remaining fold, repeating k times. The reported score is the average across all folds. This uses the data much more efficiently and gives a better estimate of how the model will generalize. I compared three models Decision Tree, Random Forest, and Gradient Boosting and found that ensemble methods (Random Forest and Gradient Boosting) consistently beat the single Decision Tree.
+
+The max_depth tuning experiment showed the classic bias-variance tradeoff. A very shallow tree underfits (high bias, misses the real pattern) while a very deep tree overfits (high variance, memorizes noise). The synthetic sin(x) + noise plots make this extremely clear visually a depth-2 tree produces a rough step function, while a depth-10 tree wiggles all over the noise. The sweet spot for this dataset was around depth 6-8.

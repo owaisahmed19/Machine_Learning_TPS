@@ -1,0 +1,7 @@
+# TP3 - RAG and Vector Stores
+
+An embedding is a way of representing text as a vector of numbers. The idea is that sentences with similar meanings end up close to each other in this high-dimensional space, so you can measure semantic similarity using something like cosine distance. This is fundamentally different from Bag of Words, which just counts word occurrences and ignores meaning entirely. In this lab I started with CountVectorizer to understand the baseline, then switched to `all-MiniLM-L6-v2` from the `sentence-transformers` library to get proper dense embeddings.
+
+RAG — Retrieval-Augmented Generation — solves a key limitation of language models: they only know what was in their training data, and they sometimes hallucinate facts. With RAG, when a user asks a question you first search a knowledge base for relevant documents, then pass those documents as context to the LLM. The model answers based on what it was given, not just what it memorized. Vector stores like FAISS make this retrieval step fast by indexing the embeddings and doing approximate nearest-neighbor search at query time.
+
+In this lab I built the full pipeline from scratch: splitting a text with `RecursiveCharacterTextSplitter`, encoding chunks with HuggingFace embeddings, indexing them in FAISS, and then retrieving the top-k chunks at query time to form a grounded prompt for Mistral. The earlier exercises on cosine similarity gave us the intuition for how retrieval works under the hood.

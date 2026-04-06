@@ -1,0 +1,7 @@
+# TP4 — XGBoost Advanced: Early Stopping and Learning Rate
+
+Early stopping is a regularization technique used during iterative model training. Instead of training for a fixed number of rounds, I watch a validation metric (here: log loss) and stop training as soon as it stops improving. This prevents overfitting the model does not keep memorizing the training data past the point where generalization plateaus. The key hyperparameter is `early_stopping_rounds`, which sets how many consecutive non-improving rounds I tolerate before stopping.
+
+A separate validation set is essential for this to work honestly. If I used the test set for early stopping, I would be leaking test information into the training process and the final accuracy estimate would be optimistic. By holding out a true test set and only using the validation set for the stopping signal, I get a clean evaluation.
+
+The learning rate controls how much each new tree corrects the previous ensemble. A high rate (0.2) reaches a good solution in fewer rounds but can overshoot fine structure. A low rate (0.03) takes many more rounds and can find a slightly better optimum, but is slower. The middle value (0.1) is the classic default and often the best starting point. The learning curve plots in this notebook make this tradeoff very visible: the low-rate run has a slow, steady descent while the high-rate run drops steeply and then plateaus early.
